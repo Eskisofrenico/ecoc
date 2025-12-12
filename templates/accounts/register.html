@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro - ECOFOR Market{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 text-ecofor">Crear Cuenta</h2>
+
+                    <!-- Paso 1: Selección de Tipo de Cuenta -->
+                    <div id="step1_selection">
+                        <div class="mb-4">
+                            <label for="user_type" class="form-label fw-bold fs-5">Seleccione el tipo de cuenta <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg" id="user_type" name="user_type" required>
+                                <option value="">Seleccione una opción</option>
+                                <option value="persona_natural">Persona Natural</option>
+                                <option value="empresa">Empresa</option>
+                            </select>
+                            <small class="text-muted d-block mt-2">Por favor seleccione si desea registrarse como persona natural o empresa</small>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: Formulario completo (oculto inicialmente) -->
+                    <form method="post" id="registerForm" style="display: none;">
+                        {% csrf_token %}
+                        
+                        <input type="hidden" id="hidden_user_type" name="user_type">
+
+                        <!-- Campos para Persona Natural -->
+                        <div id="persona_natural_fields" style="display: none;">
+                            <h5 class="mb-3 text-ecofor">Datos Personales</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="rut" class="form-label">RUT <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="rut" name="rut" 
+                                           placeholder="12345678-9" pattern="[0-9]{7,8}-[0-9Kk]">
+                                    <small class="text-muted">Formato: 12345678-9</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" class="form-label">Nombre <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Apellido <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="last_name" name="last_name">
+                            </div>
+                        </div>
+
+                        <!-- Campos para Empresa -->
+                        <div id="empresa_fields" style="display: none;">
+                            <h5 class="mb-3 text-ecofor">Datos de la Empresa</h5>
+                            
+                            <div class="mb-3">
+                                <label for="razon_social" class="form-label">Razón Social <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="razon_social" name="razon_social">
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="rut_empresa" class="form-label">RUT Empresa <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="rut_empresa" name="rut_empresa" 
+                                           placeholder="12345678-9" pattern="[0-9]{7,8}-[0-9Kk]">
+                                    <small class="text-muted">Formato: 12345678-9</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="giro" class="form-label">Giro Comercial</label>
+                                    <input type="text" class="form-control" id="giro" name="giro">
+                                </div>
+                            </div>
+                            
+                            <h6 class="mb-3 mt-4">Datos del Contacto</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contacto_nombre" class="form-label">Nombre del Contacto <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="contacto_nombre" name="contacto_nombre">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contacto_cargo" class="form-label">Cargo</label>
+                                    <input type="text" class="form-control" id="contacto_cargo" name="contacto_cargo">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Campos comunes -->
+                        <h5 class="mb-3 text-ecofor">Datos de Acceso</h5>
+                        
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Usuario <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                            <small class="text-muted">Solo letras, números y @/./+/-/_</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password1" class="form-label">Contraseña <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="password1" name="password1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="password2" class="form-label">Confirmar Contraseña <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="password2" name="password2" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+
+                        <button type="submit" class="btn btn-ecofor w-100 mb-3">Registrarse</button>
+
+                        <div class="text-center">
+                            <p class="mb-0">¿Ya tienes cuenta? <a href="{% url 'accounts:login' %}"
+                                    class="text-ecofor">Inicia sesión aquí</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const userTypeSelect = document.getElementById('user_type');
+    const step1Selection = document.getElementById('step1_selection');
+    const registerForm = document.getElementById('registerForm');
+    const hiddenUserType = document.getElementById('hidden_user_type');
+    const personaNaturalFields = document.getElementById('persona_natural_fields');
+    const empresaFields = document.getElementById('empresa_fields');
+    
+    // Campos requeridos para persona natural
+    const personaNaturalRequired = ['rut', 'first_name', 'last_name'];
+    // Campos requeridos para empresa
+    const empresaRequired = ['razon_social', 'rut_empresa', 'contacto_nombre'];
+    
+    function showForm() {
+        const selectedType = userTypeSelect.value;
+        
+        if (!selectedType) {
+            return;
+        }
+        
+        // Ocultar el selector y mostrar el formulario
+        step1Selection.style.display = 'none';
+        registerForm.style.display = 'block';
+        
+        // Establecer el valor en el campo hidden
+        hiddenUserType.value = selectedType;
+        
+        // Ocultar todos los campos específicos primero
+        personaNaturalFields.style.display = 'none';
+        empresaFields.style.display = 'none';
+        
+        // Remover required de todos los campos
+        [...personaNaturalRequired, ...empresaRequired].forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            if (field) {
+                field.removeAttribute('required');
+            }
+        });
+        
+        // Mostrar campos según selección
+        if (selectedType === 'persona_natural') {
+            personaNaturalFields.style.display = 'block';
+            personaNaturalRequired.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (field) {
+                    field.setAttribute('required', 'required');
+                }
+            });
+        } else if (selectedType === 'empresa') {
+            empresaFields.style.display = 'block';
+            empresaRequired.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (field) {
+                    field.setAttribute('required', 'required');
+                }
+            });
+        }
+    }
+    
+    userTypeSelect.addEventListener('change', showForm);
+    
+    // Validación del formulario
+    registerForm.addEventListener('submit', function(e) {
+        const selectedType = hiddenUserType.value;
+        
+        if (!selectedType) {
+            e.preventDefault();
+            alert('Por favor seleccione un tipo de cuenta');
+            return false;
+        }
+        
+        // Validar campos según tipo
+        if (selectedType === 'persona_natural') {
+            const rut = document.getElementById('rut').value;
+            const firstName = document.getElementById('first_name').value;
+            const lastName = document.getElementById('last_name').value;
+            
+            if (!rut || !firstName || !lastName) {
+                e.preventDefault();
+                alert('Por favor complete todos los campos requeridos para Persona Natural');
+                return false;
+            }
+        } else if (selectedType === 'empresa') {
+            const razonSocial = document.getElementById('razon_social').value;
+            const rutEmpresa = document.getElementById('rut_empresa').value;
+            const contactoNombre = document.getElementById('contacto_nombre').value;
+            
+            if (!razonSocial || !rutEmpresa || !contactoNombre) {
+                e.preventDefault();
+                alert('Por favor complete todos los campos requeridos para Empresa');
+                return false;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

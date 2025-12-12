@@ -1,0 +1,292 @@
+/* ========================================
+   ECOFOR MARKET - MAIN STYLES
+   ======================================== */
+
+/* Variables CSS */
+:root {
+    /* Colores Principales */
+    --ecofor-primary: #1a4d2e;
+    --ecofor-primary-dark: #0f3319;
+    --ecofor-primary-light: #2d7a4a;
+
+    /* Colores Complementarios */
+    --ecofor-white: #ffffff;
+    --ecofor-gray-light: #f5f5f5;
+    --ecofor-gray: #6c757d;
+    --ecofor-gray-dark: #343a40;
+    --ecofor-black: #000000;
+
+    /* Colores de Estado */
+    --ecofor-success: #28a745;
+    --ecofor-warning: #ffc107;
+    --ecofor-danger: #dc3545;
+    --ecofor-info: #17a2b8;
+}
+
+/* ========================================
+   ESTILOS GENERALES
+   ======================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ecofor-gray-dark);
+    background-color: var(--ecofor-white);
+    line-height: 1.6;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+
+.btn-ecofor {
+    background-color: var(--ecofor-primary);
+    border-color: var(--ecofor-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-ecofor:hover {
+    background-color: var(--ecofor-primary-dark);
+    border-color: var(--ecofor-primary-dark);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(26, 77, 46, 0.3);
+}
+
+.btn-ecofor:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   CARDS DE PRODUCTOS
+   ======================================== */
+
+.product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    height: 100%;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-card .card-body {
+    padding: 20px;
+}
+
+.product-card .product-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ecofor-gray-dark);
+    margin-bottom: 10px;
+}
+
+.product-card .product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--ecofor-primary);
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, #1a4d2e 0%, #2d7a4a 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    transition: color 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ffffff;
+}
+
+/* Logo styling */
+.navbar-brand img {
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+    transform: scale(1.05);
+}
+
+/* Cart badge styling */
+.nav-link.position-relative .badge {
+    font-size: 0.7rem;
+    padding: 0.2em 0.5em;
+    min-width: 1.5em;
+    height: 1.5em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    top: -2px;
+    right: -8px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer a {
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--ecofor-primary-light) !important;
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ========================================
+   ALERTS & NOTIFICATIONS
+   ======================================== */
+
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: slideInDown 0.4s ease-out;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left-color: #28a745;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-left-color: #17a2b8;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left-color: #ffc107;
+}
+
+.alert-danger,
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left-color: #dc3545;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+   ======================================== */
+
+/* Móvil pequeño */
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-section p {
+        font-size: 1rem;
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+
+.text-ecofor {
+    color: var(--ecofor-primary) !important;
+}
+
+.bg-ecofor {
+    background-color: var(--ecofor-primary) !important;
+}
+
+.border-ecofor {
+    border-color: var(--ecofor-primary) !important;
+}

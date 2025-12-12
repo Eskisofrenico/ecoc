@@ -1,0 +1,43 @@
+{% load static %}
+<footer style="background-color: #0f3319; color: white;">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <img src="{% static 'images/logo.png' %}" alt="ECOFOR Market" height="50" class="mb-3"
+                    style="background-color: white; padding: 10px 20px; border-radius: 8px;">
+                <p class="text-light">
+                    División comercial de Ecofor Group. Especialistas en insumos de aseo, papelería,
+                    productos químicos, elementos de protección personal y productos desechables.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Enlaces Rápidos</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'core:home' %}" class="text-light text-decoration-none">Inicio</a></li>
+                    <li><a href="{% url 'core:about' %}" class="text-light text-decoration-none">Nosotros</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="text-light text-decoration-none">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Contacto</h5>
+                <ul class="list-unstyled text-light">
+                    <li><i class="bi bi-geo-alt-fill me-2"></i>Chile</li>
+                    <li><i class="bi bi-envelope-fill me-2"></i>info@ecofor.cl</li>
+                    <li><i class="bi bi-telephone-fill me-2"></i>+56 9 1234 5678</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="border-light">
+
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p class="mb-0 text-light">
+                    &copy; 2025 ECOFOR Market. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

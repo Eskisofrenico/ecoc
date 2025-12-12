@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load currency_filters %}
+
+{% block title %}Carrito - ECOFOR Market{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">
+        <i class="bi bi-cart3 me-2"></i>Mi Carrito
+    </h1>
+
+    {% if cart %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart %}
+                            <tr {% if item.quantity > item.product.stock %}class="table-warning"{% endif %}>
+                                <td>
+                                    {{ item.product.name }}
+                                    {% if item.quantity > item.product.stock %}
+                                    <br><small class="text-danger">
+                                        <i class="bi bi-exclamation-triangle"></i> 
+                                        Solo hay {{ item.product.stock }} unidades disponibles
+                                    </small>
+                                    {% endif %}
+                                </td>
+                                <td>${{ item.price|currency }}</td>
+                                <td>
+                                    {{ item.quantity }}
+                                    {% if item.product.stock > 0 %}
+                                    <br><small class="text-muted">Stock: {{ item.product.stock }}</small>
+                                    {% else %}
+                                    <br><small class="text-danger">Sin stock</small>
+                                    {% endif %}
+                                </td>
+                                <td>${{ item.total_price|currency }}</td>
+                                <td>
+                                    <form action="{% url 'cart:cart_remove' item.product.id %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Resumen del Pedido</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <strong>${{ cart.get_total_price|currency }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Total:</span>
+                        <strong class="text-primary fs-4">${{ cart.get_total_price|currency }}</strong>
+                    </div>
+                    <a href="#" class="btn btn-ecofor w-100">Proceder al Pago</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        Tu carrito está vacío. <a href="/">Continúa comprando</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
